@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리의 무비 ★ - TMDb</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 헤더 및 검색바 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">우리의 무비 ★</h1>
+            <p class="tagline">당신이 사랑하는 영화를 발견하세요</p>
+            <div class="header-actions">
+                <button 
+                    id="favoritesToggle" 
+                    class="favorites-toggle-btn" 
+                    aria-label="즐겨찾기 보기 토글"
+                >
+                    ⭐ 즐겨찾기
+                </button>
+            </div>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="영화 제목을 검색하세요..."
+                    aria-label="영화 검색 입력창"
+                >
+                <button 
+                    id="searchBtn" 
+                    class="search-btn" 
+                    aria-label="검색 버튼"
+                >
+                    검색
+                </button>
+                <button 
+                    id="clearBtn" 
+                    class="clear-btn" 
+                    aria-label="검색 초기화 버튼"
+                    style="display: none;"
+                >
+                    초기화
+                </button>
+            </div>
+            <!-- 장르 필터 -->
+            <div class="filter-container">
+                <select id="genreFilter" class="genre-filter" aria-label="장르 필터">
+                    <option value="">모든 장르</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="main">
+        <div class="container">
+            <!-- 로딩 인디케이터 -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>로딩 중...</p>
+            </div>
+
+            <!-- 영화 그리드 -->
+            <div id="moviesGrid" class="movies-grid">
+                <!-- 영화 카드들이 여기에 동적으로 추가됩니다 -->
+            </div>
+
+            <!-- 페이지네이션 -->
+            <div id="pagination" class="pagination" style="display: none;">
+                <button 
+                    id="prevBtn" 
+                    class="pagination-btn" 
+                    aria-label="이전 페이지"
+                    disabled
+                >
+                    이전
+                </button>
+                <span id="pageInfo" class="page-info">페이지 1</span>
+                <button 
+                    id="nextBtn" 
+                    class="pagination-btn" 
+                    aria-label="다음 페이지"
+                >
+                    다음
+                </button>
+            </div>
+
+            <!-- 결과 없음 메시지 -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>검색 결과가 없습니다.</p>
+            </div>
+
+            <!-- 즐겨찾기 비어있음 메시지 -->
+            <div id="emptyFavorites" class="empty-favorites" style="display: none;">
+                <p>⭐ 즐겨찾기한 영화가 없습니다.</p>
+                <p class="empty-favorites-hint">영화 카드의 별 아이콘을 클릭하여 즐겨찾기에 추가하세요.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 영화 상세 모달 -->
+    <div id="movieModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button 
+                id="closeModal" 
+                class="modal-close" 
+                aria-label="모달 닫기"
+            >
+                ×
+            </button>
+            <div id="modalBody" class="modal-body">
+                <!-- 모달 내용이 여기에 동적으로 추가됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
