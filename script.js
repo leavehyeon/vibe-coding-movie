@@ -918,4 +918,3 @@ async function init() {
 
 // DOM이 로드되면 초기화 실행
 document.addEventListener('DOMContentLoaded', init);
-

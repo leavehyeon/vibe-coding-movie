@@ -1,7 +1,7 @@
 /* ============================================
    전역 스타일 및 리셋
    ============================================ */
-* {
+   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -74,6 +74,20 @@ body {
     font-size: 0.95rem;
     margin-bottom: var(--spacing-md);
     font-style: italic;
+}
+
+.header-controls {
+    display: flex;
+    gap: var(--spacing-xs);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* 모바일 대응 */
+    margin-top: var(--spacing-sm);
+}
+
+/* 검색창 너무 커지는 것 방지 */
+.header-controls .search-input {
+    max-width: 300px;
 }
 
 /* 헤더 액션 버튼 (즐겨찾기 토글) */
@@ -712,4 +726,19 @@ body {
 .modal-content::-webkit-scrollbar-thumb:hover {
     background: var(--secondary-color);
 }
+/* ================================
+   PC 화면에서만 전체 축소 효과
+   ================================ */
+   @media (min-width: 1024px) {
+    body {
+        overflow-x: hidden; /* 가로 스크롤 방지 */
+    }
 
+    .header,
+    .main {
+        transform: scale(0.8);
+        transform-origin: top center;
+        width: 125%; /* scale 0.8 → 1 / 0.8 = 1.25 */
+        margin-left: -12.5%; /* 가운데 정렬 보정 */
+    }
+}
